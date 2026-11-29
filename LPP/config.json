@@ -5,7 +5,7 @@
       "titre": "R",
       "sons": [
         { "nom": "R Sa 01", "fichier": "s/LP_R_sa_01.mp3" },
-        { "nom": "R Sa 02", "fichier": "sons/LP_R_sa_02.mp3" }
+        { "nom": "R Sa 02", "fichier": "s/LP_R_sa_02.mp3" }
       ]
     },
     {
