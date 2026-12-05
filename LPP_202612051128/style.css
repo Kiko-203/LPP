@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #121212;
+  color: #ffffff;
+  height: 100dvh;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.view {
+  display: none;
+  height: 100%;
+  flex-direction: column;
+}
+
+.view.active {
+  display: flex;
+}
+
+header {
+  padding: 16px;
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+#loading-status {
+  font-size: 0.85rem;
+  color: #4caf50;
+}
+
+/* Liste défilante des chansons */
+#song-list {
+  list-style: none;
+  overflow-y: auto;
+  flex-grow: 1;
+  -webkit-overflow-scrolling: touch;
+}
+
+#song-list li {
+  padding: 20px 16px;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#song-list li:active {
+  background-color: #333;
+}
+
+/* Vue des rectangles (Pads) */
+.pad-header {
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+#btn-back {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+#pads-container {
+  flex-grow: 1;
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  height: 100%;
+}
+
+.pad {
+  background-color: #252525;
+  border: 2px solid #3d3d3d;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 8px;
+  touch-action: manipulation; /* Supprime le délai de 300ms au toucher sur iOS */
+}
+
+.pad.playing {
+  background-color: #1b5e20;
+  border-color: #4caf50;
+}
+
+.pad.stop-pad {
+  background-color: #8e0000;
+  border-color: #ff5252;
+}
+
+.pad.stop-pad:active {
+  background-color: #ff1744;
+}
+
+.pad-title {
+  font-size: clamp(0.9rem, 2.5vh, 1.3rem);
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.pad-time {
+  font-size: clamp(0.75rem, 2vh, 1rem);
+  color: #bbbbbb;
+  font-variant-numeric: tabular-nums;
+}
