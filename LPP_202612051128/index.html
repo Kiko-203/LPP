@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Soundboard">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Soundboard Live</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Écran 1 : Liste des chansons -->
+  <div id="view-songs" class="view active">
+    <header>
+      <h1>Chansons</h1>
+      <span id="loading-status">Chargement...</span>
+    </header>
+    <ul id="song-list"></ul>
+  </div>
+
+  <!-- Écran 2 : Grille des sons -->
+  <div id="view-pads" class="view">
+    <header class="pad-header">
+      <button id="btn-back">← Retour</button>
+      <h2 id="current-song-title">Titre</h2>
+    </header>
+    <div id="pads-container"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
