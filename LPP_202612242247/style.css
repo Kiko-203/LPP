@@ -1,0 +1,145 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    height: 100dvh; /* Hauteur dynamique exacte sur iOS */
+    overflow: hidden;
+}
+
+.view {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+}
+
+.view.active {
+    display: flex;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #333;
+    flex-shrink: 0;
+}
+
+.header-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+#cache-size {
+    font-size: 0.75rem;
+    color: #aaa;
+}
+
+.btn-small {
+    background: #2c2c2e;
+    color: #0a84ff;
+    border: 1px solid #3a3a3c;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Liste déroulante des chansons */
+.scrollable-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.song-item {
+    background: #1c1c1e;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: 1px solid #2c2c2e;
+}
+
+.song-item:active {
+    background: #2c2c2e;
+}
+
+/* Grille adaptative pour les pads */
+.pads-container {
+    flex-grow: 1;
+    display: grid;
+    gap: 10px;
+    padding: 12px 0;
+    height: 100%;
+}
+
+.pad {
+    background: #1c1c1e;
+    border: 2px solid #0a84ff;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.pad.playing {
+    background: #0a84ff;
+    color: #fff;
+}
+
+.pad.stop-pad {
+    background: #ff3b30;
+    border-color: #ff453a;
+    color: white;
+    font-weight: 800;
+    font-size: 1.4rem;
+}
+
+.pad.stop-pad:active {
+    background: #d70015;
+}
+
+.pad-title {
+    font-weight: 700;
+    font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+    margin-bottom: 6px;
+}
+
+.pad-time {
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+}
+
+#loading-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    font-weight: bold;
+}
