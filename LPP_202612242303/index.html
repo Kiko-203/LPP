@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Soundboard PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ÉCRAN 1 : Liste des chansons -->
+  <div id="home-screen" class="screen active">
+    <header>
+      <h1>Setlist</h1>
+      <div id="cache-info">Cache : Calcul...</div>
+    </header>
+    
+    <div id="loading-container" class="hidden">
+      <div id="loading-text">Chargement des sons : 0%</div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+
+    <ul id="song-list"></ul>
+  </div>
+
+  <!-- ÉCRAN 2 : Pads de sons d'une chanson -->
+  <div id="pads-screen" class="screen">
+    <header class="pads-header">
+      <button id="back-btn">← Retour</button>
+      <h2 id="current-song-title">Titre</h2>
+    </header>
+    
+    <div id="pads-grid"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
