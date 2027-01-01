@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Setlist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ÉCRAN 1 : LISTE DES CHANSONS -->
+  <div id="home-screen" class="screen active">
+    <header>
+      <h1>Setlist</h1>
+      <div class="header-actions">
+        <span id="cache-size">Cache: Calcul...</span>
+        <button id="btn-settings" aria-label="Paramètres">⚙️</button>
+      </div>
+    </header>
+    <div id="loader-container" class="hidden">
+      <div id="loader-text">Chargement des sons : 0%</div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+    <ul id="song-list"></ul>
+  </div>
+
+  <!-- ÉCRAN 2 : PADS DE LA CHANSON -->
+  <div id="pad-screen" class="screen">
+    <header>
+      <button id="btn-back">← Retour</button>
+      <h2 id="current-song-title">Titre</h2>
+      <div style="width: 60px;"></div>
+    </header>
+    <div id="pads-container"></div>
+  </div>
+
+  <!-- MODALE PARAMÈTRES (ENGRENAGE) -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Paramètres</h2>
+        <button id="btn-close-settings">✕</button>
+      </div>
+      <button id="btn-force-update" class="action-btn">🔄 Forcer la mise à jour & recharger les sons</button>
+      <h3>Ordre des chansons</h3>
+      <ul id="order-list"></ul>
+      <button id="btn-reset-order" class="secondary-btn">Réinitialiser l'ordre par défaut</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
